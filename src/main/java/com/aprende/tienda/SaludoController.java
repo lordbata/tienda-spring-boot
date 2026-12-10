@@ -8,7 +8,7 @@ public class SaludoController {
 
     @GetMapping("/hola")
     public String hola() {
-        return "Hola desde Spring Boot";
+        return "Hola con DevTools";
     }
 
     @GetMapping("/adios")
