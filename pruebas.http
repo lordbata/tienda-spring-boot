@@ -16,3 +16,16 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:8080/productos/2
+
+
+### Nombre vacío → debe dar 400
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"id": 10, "nombre": "", "precio": 5}
+
+### Precio negativo → debe dar 400
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"id": 11, "nombre": "Arroz", "precio": -50}

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class ProductoController {
 
@@ -34,7 +36,7 @@ public class ProductoController {
     }
 
     @PostMapping("/productos")
-    public ResponseEntity<Producto> crear(@RequestBody Producto producto) {
+    public ResponseEntity<Producto> crear(@Valid @RequestBody Producto producto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crear(producto));
     }
 
@@ -49,7 +51,7 @@ public class ProductoController {
     }
 
     @PutMapping("/productos/{id}")
-    public ResponseEntity<Producto> actualizar(@PathVariable int id, @RequestBody Producto nuevo) {
+    public ResponseEntity<Producto> actualizar(@PathVariable int id, @Valid @RequestBody Producto nuevo) {
         return service.actualizar(id, nuevo)
                 .map(p -> ResponseEntity.ok(p)) // si hay producto → 200
                 .orElse(ResponseEntity.notFound().build()); // si está vacía → 404
