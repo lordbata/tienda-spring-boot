@@ -1,6 +1,5 @@
 package com.aprende.tienda;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -9,38 +8,39 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProductoService {
 
-    private final List<Producto> productos = new ArrayList<>(List.of(
-            new Producto(1, "Pan", 2),
-            new Producto(2, "Cereal", 2.5),
-            new Producto(3, "Harina", 3.5),
-            new Producto(4, "Tomate", 5)));
+    private final ProductoRepository repository;          // ← el campo
+
+    public ProductoService(ProductoRepository repository) { // ← el constructor
+        this.repository = repository;
+    }
 
     public List<Producto> listar() {
-        return productos;
+        return repository.findAll();                      // ← ya lo puedes usar
     }
 
     public Optional<Producto> buscar(int id) {
-        return productos.stream()
-                .filter(producto -> producto.getId() == id) // ← tú completas la condición
-                .findFirst(); // si está vacía → 404
+        return repository.findById(id);
     }
 
     public Producto crear(Producto producto) {
-        productos.add(producto);
-        return producto;
+        return repository.save(producto);
     }
 
     public Optional<Producto> actualizar(int id, Producto nuevo) {
-        for (int i = 0; i < productos.size(); i++) {
-            if (productos.get(i).getId() == id) {
-                productos.set(i, nuevo);
-                return Optional.of(nuevo);
-            }
+        nuevo.setId(id);
+        if(repository.existsById(id)) {
+            return Optional.of(repository.save(nuevo));
+        } else {
+            return Optional.empty();
         }
-        return Optional.empty();
     }
 
     public boolean borrar(int id) {
-        return productos.removeIf(producto -> producto.getId() == id);
+        if(repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
     }
 }

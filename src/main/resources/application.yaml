@@ -3,3 +3,4 @@ spring:
     name: tienda
   jpa:
     show-sql: true
+    defer-datasource-initialization: true
