@@ -1,0 +1,18 @@
+
+GET http://localhost:8080/productos
+
+###
+
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"id": 5, "nombre": "Leche", "precio": 3.0}
+
+###
+PUT http://localhost:8080/productos/1
+Content-Type: application/json
+
+{"id": 1, "nombre": "Pan integral", "precio": 3.0}
+
+###
+DELETE http://localhost:8080/productos/2
