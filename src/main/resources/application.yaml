@@ -1,3 +1,5 @@
 spring:
   application:
     name: tienda
+  jpa:
+    show-sql: true

@@ -21,7 +21,7 @@ public class ProductoService {
 
     public Optional<Producto> buscar(int id) {
         return productos.stream()
-                .filter(producto -> producto.id() == id) // ← tú completas la condición
+                .filter(producto -> producto.getId() == id) // ← tú completas la condición
                 .findFirst(); // si está vacía → 404
     }
 
@@ -32,7 +32,7 @@ public class ProductoService {
 
     public Optional<Producto> actualizar(int id, Producto nuevo) {
         for (int i = 0; i < productos.size(); i++) {
-            if (productos.get(i).id() == id) {
+            if (productos.get(i).getId() == id) {
                 productos.set(i, nuevo);
                 return Optional.of(nuevo);
             }
@@ -41,6 +41,6 @@ public class ProductoService {
     }
 
     public boolean borrar(int id) {
-        return productos.removeIf(producto -> producto.id() == id);
+        return productos.removeIf(producto -> producto.getId() == id);
     }
 }
