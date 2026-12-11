@@ -1,16 +1,25 @@
+### Login
+# @name login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
 
+{"usuario": "admin", "password": "admin123"}
+
+####
 GET http://localhost:8080/productos
 
-###
 
+###
 POST http://localhost:8080/productos
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"nombre": "Crema de coco", "precio": 8.0}
 
 ###
 PUT http://localhost:8080/productos/1
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"id": 1, "nombre": "Pan integral", "precio": 3.0}
 
@@ -21,12 +30,14 @@ DELETE http://localhost:8080/productos/2
 ### Nombre vacío → debe dar 400
 POST http://localhost:8080/productos
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"id": 10, "nombre": "", "precio": 5}
 
 ### Precio negativo → debe dar 400
 POST http://localhost:8080/productos
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"id": 11, "nombre": "Arroz", "precio": -50}
 
@@ -34,6 +45,7 @@ Content-Type: application/json
 ### Dos errores a la vez
 POST http://localhost:8080/productos
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"nombre": "", "precio": -5}
 
@@ -42,14 +54,23 @@ Content-Type: application/json
 ### POST sin usuario → debe dar 401
 POST http://localhost:8080/productos
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {"nombre": "Webcam", "precio": 45}
 
 ### POST con usuario → debe dar 201
 POST http://localhost:8080/productos
 Content-Type: application/json
-Authorization: Basic admin admin123
+Authorization: Bearer {{login.response.body.token}}
 
 {"nombre": "Webcam", "precio": 45}
 
 
+
+
+### Crear producto CON token
+POST http://localhost:8080/productos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{"nombre": "Webcam", "precio": 45}

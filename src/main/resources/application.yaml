@@ -9,3 +9,5 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: validate
+jwt:
+  secreto: esta-es-una-clave-de-practica-de-32-caracteres-o-mas
