@@ -23,6 +23,7 @@ public class ProductoService {
     }
 
     public Producto crear(Producto producto) {
+        producto.setId(null);
         return repository.save(producto);
     }
 

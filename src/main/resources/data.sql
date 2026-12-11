@@ -1,4 +1,4 @@
-INSERT INTO producto (id, nombre, precio) VALUES (1, 'Pan', 2);
-INSERT INTO producto (id, nombre, precio) VALUES (2, 'Cereal', 2.5);
-INSERT INTO producto (id, nombre, precio) VALUES (3, 'Harina', 3.5);
-INSERT INTO producto (id, nombre, precio) VALUES (4, 'Tomate', 5);
+INSERT INTO producto (nombre, precio) VALUES ('Pan', 2);
+INSERT INTO producto (nombre, precio) VALUES ('Cereal', 2.5);
+INSERT INTO producto (nombre, precio) VALUES ('Harina', 3.5);
+INSERT INTO producto (nombre, precio) VALUES ('Tomate', 5);

@@ -1,6 +1,8 @@
 package com.aprende.tienda;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
@@ -10,7 +12,8 @@ import jakarta.validation.constraints.Size;
 public class Producto {
 
     @Id
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     @NotBlank
     @Size(max = 50)
     private String nombre;
@@ -22,18 +25,18 @@ public class Producto {
     }
 
     // 2. constructor con los 3 campos
-    public Producto(int id, String nombre, double precio) {
+    public Producto(Integer id, String nombre, double precio) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
     }
 
     // 3. getters y setters
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
