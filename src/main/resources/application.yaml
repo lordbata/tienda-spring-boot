@@ -1,6 +1,11 @@
 spring:
   application:
     name: tienda
+  datasource:
+    url: jdbc:postgresql://localhost:5433/tienda
+    username: tienda
+    password: tienda123
   jpa:
     show-sql: true
-    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
