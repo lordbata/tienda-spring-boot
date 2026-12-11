@@ -9,14 +9,20 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import com.aprende.tienda.comun.SeguridadConfig;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(ProductoController.class)
+@Import(SeguridadConfig.class)
 class ProductoControllerTest {
 
     @Autowired
@@ -49,6 +55,7 @@ class ProductoControllerTest {
     }
 
     @Test
+    @WithMockUser
     void crear_responde400_siElNombreEstaVacio() throws Exception {
         // EJECUTAR y VERIFICAR
         mockMvc.perform(post("/productos")
@@ -56,6 +63,17 @@ class ProductoControllerTest {
                 .content("{\"nombre\": \"\", \"precio\": 2.0}"))
                 .andExpect(jsonPath("$.nombre").value("El nombre es obligatorio"))
                 .andExpect(status().isBadRequest());
+
+        verify(service, never()).crear(any());
+    }
+
+    @Test
+    void crear_responde401_sinUsuario() throws Exception {
+        // EJECUTAR y VERIFICAR
+        mockMvc.perform(post("/productos")
+                .contentType("application/json")
+                .content("{\"nombre\": \"Webcam\", \"precio\": 45}"))
+                .andExpect(status().isUnauthorized());
 
         verify(service, never()).crear(any());
     }
