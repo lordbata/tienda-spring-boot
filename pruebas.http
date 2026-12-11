@@ -36,3 +36,20 @@ POST http://localhost:8080/productos
 Content-Type: application/json
 
 {"nombre": "", "precio": -5}
+
+
+
+### POST sin usuario → debe dar 401
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"nombre": "Webcam", "precio": 45}
+
+### POST con usuario → debe dar 201
+POST http://localhost:8080/productos
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{"nombre": "Webcam", "precio": 45}
+
+
