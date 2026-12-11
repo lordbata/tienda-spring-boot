@@ -6,7 +6,7 @@ GET http://localhost:8080/productos
 POST http://localhost:8080/productos
 Content-Type: application/json
 
-{"nombre": "Leche", "precio": 3.0}
+{"nombre": "Crema de coco", "precio": 8.0}
 
 ###
 PUT http://localhost:8080/productos/1
