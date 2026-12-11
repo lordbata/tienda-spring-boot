@@ -1,4 +1,4 @@
-package com.aprende.tienda;
+package com.aprende.tienda.producto;
 
 import java.util.List;
 import java.util.Optional;

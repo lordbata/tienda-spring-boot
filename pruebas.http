@@ -29,3 +29,10 @@ POST http://localhost:8080/productos
 Content-Type: application/json
 
 {"id": 11, "nombre": "Arroz", "precio": -50}
+
+
+### Dos errores a la vez
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"nombre": "", "precio": -5}

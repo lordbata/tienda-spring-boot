@@ -1,4 +1,4 @@
-package com.aprende.tienda;
+package com.aprende.tienda.producto;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,11 +14,12 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @NotBlank
-    @Size(max = 50)
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 50, message = "El nombre puede tener máximo 50 caracteres")
     private String nombre;
-    @Positive
+    @Positive(message = "El precio debe ser mayor que 0")
     private double precio;
+
 
     // 1. constructor vacío (JPA lo necesita)
     public Producto() {

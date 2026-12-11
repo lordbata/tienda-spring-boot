@@ -1,4 +1,4 @@
-package com.aprende.tienda;
+package com.aprende.tienda.producto;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
