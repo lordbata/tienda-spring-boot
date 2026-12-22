@@ -2,6 +2,7 @@ package com.aprende.tienda.auth;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -33,11 +34,15 @@ public class AuthController {
                 UsernamePasswordAuthenticationToken.unauthenticated(request.usuario(), request.password()));
 
         // 2. Arma los datos del token
+        List<String> roles = auth.getAuthorities().stream()
+                .map(a -> a.getAuthority())
+                .toList();
         Instant ahora = Instant.now();
         JwtClaimsSet datos = JwtClaimsSet.builder()
                 .issuer("tienda")                               // quién lo emitió
                 .subject(auth.getName())                        // de quién es: "admin"
                 .issuedAt(ahora)                                // cuándo se creó
+                .claim("roles", roles)                          // los roles del usuario
                 .expiresAt(ahora.plus(1, ChronoUnit.HOURS))     // cuándo vence
                 .build();
 

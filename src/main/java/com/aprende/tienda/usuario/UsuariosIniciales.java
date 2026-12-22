@@ -25,5 +25,13 @@ public class UsuariosIniciales implements CommandLineRunner {
             admin.setRol("ADMIN");
             repository.save(admin);
         }
+
+        if (!repository.findByUsername("pepe").isPresent()) {
+        Usuario pepe = new Usuario();
+            pepe.setUsername("pepe");
+            pepe.setPassword(encoder.encode("pepe123"));
+            pepe.setRol("USER");
+            repository.save(pepe);
+        }
     }
 }

@@ -5,6 +5,13 @@ Content-Type: application/json
 
 {"usuario": "admin", "password": "admin123"}
 
+### Login
+# @name loginPepe
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{"usuario": "pepe", "password": "pepe123"}
+
 ####
 GET http://localhost:8080/productos
 
@@ -23,8 +30,14 @@ Authorization: Bearer {{login.response.body.token}}
 
 {"id": 1, "nombre": "Pan integral", "precio": 3.0}
 
-###
-DELETE http://localhost:8080/productos/2
+
+### admin intenta borrar → debe dar 404
+DELETE http://localhost:8080/productos/999
+Authorization: Bearer {{login.response.body.token}}
+
+### pepe intenta borrar → debe dar 403
+DELETE http://localhost:8080/productos/999
+Authorization: Bearer {{loginPepe.response.body.token}}
 
 
 ### Nombre vacío → debe dar 400
